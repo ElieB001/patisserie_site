@@ -1,0 +1,801 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Douceur Royale – Pâtisserie</title>
+  <style>
+    :root{
+      --bg:#fff7fb;
+      --card:#ffffff;
+      --text:#1b1230;
+      --muted:#6b5d7a;
+      --line:rgba(27,18,48,.10);
+      --shadow: 0 14px 40px rgba(27,18,48,.10);
+      --shadow2: 0 8px 22px rgba(27,18,48,.08);
+
+      --pink:#ff3ea5;
+      --purple:#7c3aed;
+      --orange:#ff7a18;
+      --aqua:#20c997;
+      --lemon:#ffd43b;
+      --choco:#7b3f00;
+      --radius:22px;
+    }
+
+    *{box-sizing:border-box}
+    body{
+      margin:0;
+      font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial;
+      background:
+        radial-gradient(1200px 700px at 10% 0%, rgba(255,62,165,.18), transparent 60%),
+        radial-gradient(900px 650px at 90% 10%, rgba(124,58,237,.16), transparent 55%),
+        radial-gradient(900px 650px at 30% 90%, rgba(32,201,151,.12), transparent 55%),
+        var(--bg);
+      color:var(--text);
+    }
+
+    .wrap{max-width:1120px; margin:0 auto; padding:26px 16px 60px;}
+    .topbar{
+      display:flex; align-items:center; justify-content:space-between;
+      gap:14px; flex-wrap:wrap;
+      margin-bottom:18px;
+    }
+
+    .brand{
+      display:flex; align-items:center; gap:12px;
+    }
+    .logo{
+      width:44px; height:44px; border-radius:16px;
+      background: conic-gradient(from 200deg, var(--pink), var(--orange), var(--lemon), var(--aqua), var(--purple), var(--pink));
+      box-shadow: var(--shadow2);
+      position:relative;
+      overflow:hidden;
+    }
+    .logo::after{
+      content:"";
+      position:absolute; inset:-30%;
+      background: radial-gradient(circle at 30% 30%, rgba(255,255,255,.9), transparent 55%);
+      transform: rotate(12deg);
+    }
+
+    h1{margin:0; font-size:22px; letter-spacing:-0.02em;}
+    .tagline{margin-top:3px; color:var(--muted); font-size:13px}
+
+    .pillrow{display:flex; gap:8px; flex-wrap:wrap; margin-top:8px}
+    .pill{
+      display:inline-flex; align-items:center; gap:8px;
+      padding:7px 10px; border-radius:999px;
+      background: rgba(255,255,255,.7);
+      border:1px solid var(--line);
+      box-shadow: 0 1px 0 rgba(0,0,0,.02);
+      font-size:12px; color:var(--muted);
+      backdrop-filter: blur(6px);
+    }
+
+    .btn{
+      border:1px solid var(--line);
+      background: rgba(255,255,255,.85);
+      color:var(--text);
+      border-radius:16px;
+      padding:10px 12px;
+      font-weight:700;
+      font-size:13px;
+      cursor:pointer;
+      display:inline-flex; align-items:center; gap:10px;
+      box-shadow: 0 1px 0 rgba(0,0,0,.02);
+      backdrop-filter: blur(6px);
+    }
+    .btn:hover{transform: translateY(-1px); box-shadow: var(--shadow2)}
+    .btn.primary{
+      background: linear-gradient(135deg, var(--pink), var(--purple));
+      color:#fff;
+      border-color: transparent;
+    }
+
+    .hero{
+      border-radius: var(--radius);
+      padding:18px;
+      background:
+        radial-gradient(600px 260px at 15% 20%, rgba(255,62,165,.22), transparent 60%),
+        radial-gradient(520px 260px at 85% 20%, rgba(255,122,24,.18), transparent 60%),
+        radial-gradient(520px 260px at 50% 110%, rgba(32,201,151,.16), transparent 55%),
+        rgba(255,255,255,.78);
+      border: 1px solid var(--line);
+      box-shadow: var(--shadow);
+      backdrop-filter: blur(8px);
+      display:grid;
+      grid-template-columns: 1.2fr 0.8fr;
+      gap:16px;
+      align-items:stretch;
+    }
+
+    @media (max-width: 900px){
+      .hero{grid-template-columns: 1fr;}
+    }
+
+    .hero h2{margin:0; font-size:26px; letter-spacing:-0.03em}
+    .hero p{margin:10px 0 0; color:var(--muted); font-size:14px; line-height:1.45}
+    .hero .kpis{
+      display:grid; grid-template-columns: repeat(3, 1fr); gap:10px; margin-top:14px;
+    }
+    .kpi{
+      border-radius:18px;
+      border:1px solid var(--line);
+      background: rgba(255,255,255,.72);
+      padding:10px 12px;
+    }
+    .kpi .n{font-weight:900; font-size:16px}
+    .kpi .l{color:var(--muted); font-size:12px; margin-top:3px}
+
+    .heroRight{
+      border-radius: 22px;
+      border:1px solid var(--line);
+      background: rgba(255,255,255,.72);
+      padding:12px;
+      display:flex; flex-direction:column;
+      gap:10px;
+      overflow:hidden;
+      position:relative;
+    }
+    .heroRight::before{
+      content:"";
+      position:absolute; inset:-40%;
+      background: conic-gradient(from 180deg, rgba(255,62,165,.20), rgba(124,58,237,.18), rgba(32,201,151,.14), rgba(255,212,59,.18), rgba(255,62,165,.20));
+      filter: blur(28px);
+      z-index:0;
+    }
+    .heroRight > *{position:relative; z-index:1}
+    .badge{
+      display:inline-flex; align-items:center; gap:8px;
+      padding:6px 10px; border-radius:999px;
+      border:1px solid var(--line);
+      background: rgba(255,255,255,.85);
+      font-size:12px; color:var(--muted);
+      width:fit-content;
+    }
+    .cardMini{
+      border-radius:18px;
+      border:1px solid var(--line);
+      background: rgba(255,255,255,.85);
+      padding:10px 12px;
+      display:flex; gap:10px; align-items:center;
+    }
+    .spark{
+      width:42px; height:42px; border-radius:14px;
+      background: linear-gradient(135deg, var(--orange), var(--lemon));
+      display:grid; place-items:center;
+      box-shadow: 0 10px 20px rgba(255,122,24,.18);
+    }
+    .miniTitle{font-weight:900}
+    .miniSub{color:var(--muted); font-size:12px; margin-top:2px}
+
+    /* Controls */
+    .controls{
+      margin-top:16px;
+      display:flex; gap:10px; flex-wrap:wrap;
+      align-items:center;
+      justify-content:space-between;
+    }
+
+    .search{
+      flex:1;
+      min-width:260px;
+      display:flex; gap:10px;
+      align-items:center;
+      background: rgba(255,255,255,.78);
+      border:1px solid var(--line);
+      border-radius:16px;
+      padding:10px 12px;
+      box-shadow: 0 1px 0 rgba(0,0,0,.02);
+      backdrop-filter: blur(8px);
+    }
+    .search input{
+      border:none; outline:none; background:transparent;
+      width:100%; font-size:13px;
+    }
+
+    .chips{display:flex; gap:8px; flex-wrap:wrap;}
+    .chip{
+      border:1px solid var(--line);
+      background: rgba(255,255,255,.78);
+      padding:8px 10px;
+      border-radius:999px;
+      font-size:12px;
+      cursor:pointer;
+      user-select:none;
+      backdrop-filter: blur(6px);
+    }
+    .chip.on{
+      background: linear-gradient(135deg, rgba(255,62,165,.18), rgba(124,58,237,.16));
+      border-color: rgba(124,58,237,.25);
+      color: var(--text);
+      font-weight:800;
+    }
+
+    /* Grid */
+    .grid{
+      margin-top:14px;
+      display:grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap:14px;
+    }
+    @media (max-width: 980px){
+      .grid{grid-template-columns: repeat(2, 1fr);}
+    }
+    @media (max-width: 640px){
+      .grid{grid-template-columns: 1fr;}
+    }
+
+    .product{
+      border-radius: var(--radius);
+      background: rgba(255,255,255,.82);
+      border: 1px solid var(--line);
+      box-shadow: var(--shadow2);
+      overflow:hidden;
+      display:flex;
+      flex-direction:column;
+      min-height: 320px;
+      transition: .18s;
+      backdrop-filter: blur(8px);
+    }
+    .product:hover{ transform: translateY(-2px); box-shadow: var(--shadow); }
+
+    .img{
+      height:140px;
+      position:relative;
+      overflow:hidden;
+      border-bottom: 1px solid var(--line);
+    }
+    .img::before{
+      content:"";
+      position:absolute; inset:-40%;
+      background: var(--grad);
+      filter: blur(0px);
+      opacity:.95;
+      transform: rotate(12deg);
+    }
+    .img svg{
+      position:absolute;
+      inset:auto 12px 8px auto;
+      width:128px; height:128px;
+      opacity:.96;
+      filter: drop-shadow(0 14px 22px rgba(0,0,0,.14));
+    }
+    .ribbon{
+      position:absolute; left:12px; top:12px;
+      background: rgba(255,255,255,.88);
+      border:1px solid rgba(255,255,255,.55);
+      padding:6px 10px;
+      border-radius:999px;
+      font-size:12px;
+      font-weight:900;
+    }
+
+    .content{padding:12px 12px 14px; display:flex; flex-direction:column; gap:10px; flex:1;}
+    .name{font-weight:950; letter-spacing:-0.02em; font-size:15px; line-height:1.15}
+    .desc{color:var(--muted); font-size:12.5px; line-height:1.35}
+    .metaRow{display:flex; gap:8px; flex-wrap:wrap; align-items:center}
+    .tag{
+      padding:6px 8px;
+      border-radius:999px;
+      border:1px solid var(--line);
+      background: rgba(255,255,255,.8);
+      font-size:12px;
+      color:var(--muted);
+    }
+    .priceRow{margin-top:auto; display:flex; align-items:flex-end; justify-content:space-between; gap:12px;}
+    .price{font-size:18px; font-weight:1000;}
+    .unit{color:var(--muted); font-size:12px}
+    .ctaRow{display:flex; gap:10px; margin-top:10px}
+    .smallBtn{
+      flex:1;
+      border-radius:16px;
+      border:1px solid var(--line);
+      background: rgba(255,255,255,.88);
+      padding:10px 10px;
+      font-weight:900;
+      cursor:pointer;
+      font-size:13px;
+    }
+    .smallBtn:hover{border-color: rgba(27,18,48,.22)}
+    .smallBtn.primary{
+      background: linear-gradient(135deg, var(--aqua), var(--purple));
+      color:#fff; border-color: transparent;
+    }
+
+    /* Drawer */
+    .drawerOverlay{
+      position:fixed; inset:0;
+      background: rgba(0,0,0,.28);
+      display:none;
+      padding:20px;
+      z-index:50;
+    }
+    .drawer{
+      max-width:980px;
+      margin:0 auto;
+      border-radius: 26px;
+      background: rgba(255,255,255,.92);
+      border: 1px solid var(--line);
+      box-shadow: var(--shadow);
+      overflow:hidden;
+      backdrop-filter: blur(10px);
+    }
+    .drawerHead{
+      padding:14px 16px;
+      display:flex; justify-content:space-between; align-items:center; gap:10px; flex-wrap:wrap;
+      border-bottom:1px solid var(--line);
+      background: rgba(255,255,255,.85);
+    }
+    .drawerTitle{font-weight:1000; font-size:16px}
+    .drawerBody{padding:14px 16px}
+    .row{
+      display:flex; justify-content:space-between; gap:12px; align-items:flex-start;
+      padding:10px 0; border-bottom:1px dashed rgba(27,18,48,.12);
+    }
+    .row:last-child{border-bottom:none}
+    .row .left{display:flex; flex-direction:column; gap:4px}
+    .row .right{text-align:right}
+    .qty{
+      display:inline-flex; gap:6px; align-items:center;
+      border:1px solid var(--line);
+      background:#fff;
+      border-radius: 999px;
+      padding:6px 8px;
+      font-size:12px;
+    }
+    .qty button{
+      border:none; background:transparent; cursor:pointer;
+      font-size:14px; font-weight:900;
+      width:22px; height:22px; border-radius:8px;
+    }
+    .totals{
+      margin-top:12px;
+      display:flex; justify-content:space-between; align-items:flex-end; gap:10px;
+      padding:12px;
+      border-radius: 20px;
+      background: linear-gradient(135deg, rgba(255,62,165,.12), rgba(124,58,237,.10), rgba(32,201,151,.10));
+      border:1px solid rgba(124,58,237,.16);
+    }
+    .totals .big{font-weight:1000; font-size:18px}
+    .muted{color:var(--muted); font-size:12px}
+  </style>
+</head>
+
+<body>
+  <div class="wrap">
+    <div class="topbar">
+      <div class="brand">
+        <div class="logoImg">
+  <img src="logo.png" alt="Logo" />
+</div>
+        <div>
+          <h1 id="shopName">Douceur Royale</h1>
+          <div class="tagline">Pâtisserie – Gâteaux, viennoiseries & délices imaginables ✨</div>
+          <div class="pillrow">
+            <span class="pill">🕘 Ouvert : 08:00 – 20:00</span>
+            <span class="pill">🚚 Livraison : 24–48h</span>
+            <span class="pill">⭐ Sur commande & sur place</span>
+          </div>
+        </div>
+      </div>
+
+      <div style="display:flex; gap:10px; align-items:center; flex-wrap:wrap;">
+        <button class="btn" id="btnOpenCart">🧺 Panier (<span id="cartCount">0</span>)</button>
+        <button class="btn primary" id="btnQuickOrder">💬 Commander</button>
+      </div>
+    </div>
+
+    <div class="hero">
+      <div>
+        <h2>Des couleurs, du croquant, du fondant… et un soupçon de magie.</h2>
+        <p>
+          Découvre une carte généreuse : macarons, entremets, tartes, éclairs, cookies, cakes, chocolats, glaces
+          et créations signatures. Ajoute au panier puis clique sur <b>Commander</b> : tu obtiens un récap prêt à envoyer.
+        </p>
+
+        <div class="kpis">
+          <div class="kpi"><div class="n">+60</div><div class="l">délices</div></div>
+          <div class="kpi"><div class="n">100%</div><div class="l">fait avec amour</div></div>
+          <div class="kpi"><div class="n">0%</div><div class="l">tristesse</div></div>
+        </div>
+      </div>
+
+      <div class="heroRight">
+        <div class="badge">🔥 Best-sellers du moment</div>
+        <div class="cardMini">
+          <div class="spark">🍓</div>
+          <div>
+            <div class="miniTitle">Tarte Fraise Pistache</div>
+            <div class="miniSub">Croustillant + crème légère</div>
+          </div>
+        </div>
+        <div class="cardMini">
+          <div class="spark" style="background:linear-gradient(135deg,var(--purple),var(--pink))">🍫</div>
+          <div>
+            <div class="miniTitle">Éclair Choco Noisette</div>
+            <div class="miniSub">Glaçage brillant, cœur praliné</div>
+          </div>
+        </div>
+        <div class="cardMini">
+          <div class="spark" style="background:linear-gradient(135deg,var(--aqua),var(--lemon))">🥐</div>
+          <div>
+            <div class="miniTitle">Croissant Amandes</div>
+            <div class="miniSub">Torréfié, ultra fondant</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="controls">
+      <div class="search">
+        🔎 <input id="q" placeholder="Rechercher : macaron, chocolat, tarte, cookie..." />
+      </div>
+      <div class="chips" id="chips"></div>
+    </div>
+
+    <div class="grid" id="grid"></div>
+  </div>
+
+  <!-- Drawer Panier -->
+  <div class="drawerOverlay" id="drawerOverlay">
+    <div class="drawer">
+      <div class="drawerHead">
+        <div class="drawerTitle">🧺 Ton panier</div>
+        <div style="display:flex; gap:10px; flex-wrap:wrap;">
+          <button class="btn" id="btnCopy">📋 Copier le récap</button>
+          <button class="btn primary" id="btnCheckout">💬 Commander</button>
+          <button class="btn" id="btnClose">✖ Fermer</button>
+        </div>
+      </div>
+      <div class="drawerBody" id="drawerBody"></div>
+    </div>
+  </div>
+
+<script>
+  // ✅ PERSONNALISATION RAPIDE
+  const SHOP = {
+    name: "Douceur Royale",
+    whatsappNumber: "+330769978183", // <-- Mets ton numéro (format international)
+    email: "commande@douceur-royale.fr", // <-- Mets ton email
+    currency: "€"
+  };
+  document.getElementById("shopName").textContent = SHOP.name;
+
+  // Petits SVG “maison” (sans IA) : ça fait des “photos stylisées”
+  const SVG = {
+    macaron: (c1,c2)=>`
+      <svg viewBox="0 0 180 180" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0" stop-color="${c1}"/><stop offset="1" stop-color="${c2}"/>
+          </linearGradient>
+        </defs>
+        <ellipse cx="90" cy="72" rx="58" ry="34" fill="url(#g)"/>
+        <ellipse cx="90" cy="112" rx="60" ry="36" fill="rgba(255,255,255,.18)"/>
+        <ellipse cx="90" cy="108" rx="56" ry="30" fill="url(#g)"/>
+        <rect x="46" y="84" width="88" height="18" rx="9" fill="rgba(255,255,255,.65)"/>
+        <circle cx="62" cy="70" r="7" fill="rgba(255,255,255,.55)"/>
+        <circle cx="78" cy="62" r="4" fill="rgba(255,255,255,.45)"/>
+      </svg>
+    `,
+    eclair: (c1,c2)=>`
+      <svg viewBox="0 0 180 180" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0" stop-color="${c1}"/><stop offset="1" stop-color="${c2}"/>
+          </linearGradient>
+        </defs>
+        <path d="M22 104c10-38 126-38 136 0 2 8-4 16-12 16H46c-8 0-16-8-24-16z" fill="url(#g)"/>
+        <path d="M36 106c9-24 99-24 108 0" stroke="rgba(255,255,255,.7)" stroke-width="10" stroke-linecap="round"/>
+        <circle cx="62" cy="95" r="5" fill="rgba(255,255,255,.6)"/>
+        <circle cx="86" cy="90" r="4" fill="rgba(255,255,255,.5)"/>
+        <circle cx="112" cy="96" r="5" fill="rgba(255,255,255,.6)"/>
+      </svg>
+    `,
+    cake: (c1,c2)=>`
+      <svg viewBox="0 0 180 180" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0" stop-color="${c1}"/><stop offset="1" stop-color="${c2}"/>
+          </linearGradient>
+        </defs>
+        <rect x="44" y="62" width="92" height="74" rx="18" fill="url(#g)"/>
+        <rect x="40" y="54" width="100" height="30" rx="18" fill="rgba(255,255,255,.5)"/>
+        <rect x="52" y="92" width="76" height="14" rx="7" fill="rgba(255,255,255,.35)"/>
+        <circle cx="70" cy="52" r="8" fill="rgba(255,255,255,.75)"/>
+        <circle cx="94" cy="50" r="6" fill="rgba(255,255,255,.65)"/>
+        <circle cx="114" cy="52" r="8" fill="rgba(255,255,255,.75)"/>
+      </svg>
+    `,
+    croissant: (c1,c2)=>`
+      <svg viewBox="0 0 180 180" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0" stop-color="${c1}"/><stop offset="1" stop-color="${c2}"/>
+          </linearGradient>
+        </defs>
+        <path d="M42 110c-10-30 18-58 48-58 24 0 44 12 52 32-18 10-30 26-30 46-24 0-56-2-70-20z" fill="url(#g)"/>
+        <path d="M56 106c6-18 24-34 44-34 18 0 32 8 38 22" stroke="rgba(255,255,255,.65)" stroke-width="10" stroke-linecap="round"/>
+      </svg>
+    `,
+    choc: (c1,c2)=>`
+      <svg viewBox="0 0 180 180" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0" stop-color="${c1}"/><stop offset="1" stop-color="${c2}"/>
+          </linearGradient>
+        </defs>
+        <rect x="52" y="46" width="76" height="108" rx="18" fill="url(#g)"/>
+        <rect x="62" y="60" width="24" height="24" rx="8" fill="rgba(255,255,255,.22)"/>
+        <rect x="94" y="60" width="24" height="24" rx="8" fill="rgba(255,255,255,.22)"/>
+        <rect x="62" y="92" width="24" height="24" rx="8" fill="rgba(255,255,255,.22)"/>
+        <rect x="94" y="92" width="24" height="24" rx="8" fill="rgba(255,255,255,.22)"/>
+      </svg>
+    `
+  };
+
+  const CATS = [
+    "Tout",
+    "Macarons",
+    "Entremets",
+    "Tartes",
+    "Éclairs",
+    "Viennoiseries",
+    "Cookies & Cakes",
+    "Chocolats",
+    "Glaces",
+    "Boissons"
+  ];
+
+  // “Tous les délices imaginables” (une carte riche)
+  // Tu peux en ajouter autant que tu veux : copie/colle un bloc.
+  const PRODUCTS = [
+    // Macarons
+    p("Macaron Framboise", "Macarons", 2.20, "pièce", "Acidulé & doux, coque croquante.", grad("--pink","--lemon"), SVG.macaron("#ff3ea5","#ffd43b"), "Best-seller"),
+    p("Macaron Pistache", "Macarons", 2.40, "pièce", "Crème pistache onctueuse, parfum intense.", grad("--aqua","--lemon"), SVG.macaron("#20c997","#ffd43b"), "Signature"),
+    p("Macaron Vanille", "Macarons", 2.10, "pièce", "Vanille Bourbon, ultra gourmand.", grad("--lemon","--pink"), SVG.macaron("#ffd43b","#ff3ea5"), "Classique"),
+    p("Boîte 12 macarons", "Macarons", 24.00, "boîte", "Assortiment du chef (12 pièces).", grad("--purple","--pink"), SVG.macaron("#7c3aed","#ff3ea5"), "Cadeau"),
+
+    // Entremets
+    p("Entremets Chocolat Praliné", "Entremets", 32.00, "6 parts", "Croustillant praliné, mousse choco, glaçage miroir.", grad("--choco","--pink"), SVG.cake("#7b3f00","#ff3ea5"), "Gourmand"),
+    p("Entremets Mangue Passion", "Entremets", 30.00, "6 parts", "Exotique, léger, très fruité.", grad("--orange","--lemon"), SVG.cake("#ff7a18","#ffd43b"), "Fruité"),
+    p("Fraisier Pistache", "Entremets", 34.00, "6 parts", "Fraise, crème pistache, génoise moelleuse.", grad("--pink","--aqua"), SVG.cake("#ff3ea5","#20c997"), "Top"),
+
+    // Tartes
+    p("Tarte Citron Meringuée", "Tartes", 28.00, "6 parts", "Citron punchy + meringue légère.", grad("--lemon","--purple"), SVG.cake("#ffd43b","#7c3aed"), "Acidulé"),
+    p("Tarte Fraise Pistache", "Tartes", 29.00, "6 parts", "Fraises fraîches, pistache, croustillant.", grad("--pink","--aqua"), SVG.cake("#ff3ea5","#20c997"), "Best-seller"),
+    p("Tarte Chocolat Noisette", "Tartes", 27.00, "6 parts", "Ganache choco, noisettes torréfiées.", grad("--choco","--orange"), SVG.cake("#7b3f00","#ff7a18"), "Intense"),
+
+    // Éclairs
+    p("Éclair Chocolat Noisette", "Éclairs", 4.80, "pièce", "Cœur praliné, glaçage brillant.", grad("--choco","--pink"), SVG.eclair("#7b3f00","#ff3ea5"), "Top"),
+    p("Éclair Vanille", "Éclairs", 4.50, "pièce", "Vanille Bourbon, crème soyeuse.", grad("--lemon","--pink"), SVG.eclair("#ffd43b","#ff3ea5"), "Classique"),
+    p("Éclair Café", "Éclairs", 4.60, "pièce", "Café intense, douceur équilibrée.", grad("--choco","--lemon"), SVG.eclair("#7b3f00","#ffd43b"), "Boost"),
+
+    // Viennoiseries
+    p("Croissant Beurre", "Viennoiseries", 1.60, "pièce", "Feuilletage léger, beurre pur.", grad("--orange","--lemon"), SVG.croissant("#ff7a18","#ffd43b"), "Matin"),
+    p("Pain au Chocolat", "Viennoiseries", 1.90, "pièce", "Chocolat fondant, ultra feuilleté.", grad("--choco","--orange"), SVG.croissant("#7b3f00","#ff7a18"), "Gourmand"),
+    p("Croissant Amandes", "Viennoiseries", 2.60, "pièce", "Crème d’amande, amandes grillées.", grad("--lemon","--orange"), SVG.croissant("#ffd43b","#ff7a18"), "Best-seller"),
+
+    // Cookies & Cakes
+    p("Cookie Choco XXL", "Cookies & Cakes", 3.50, "pièce", "Moelleux + pépites généreuses.", grad("--choco","--pink"), SVG.choc("#7b3f00","#ff3ea5"), "XXL"),
+    p("Cookie Caramel Beurre Salé", "Cookies & Cakes", 3.80, "pièce", "Caramel coulant, pointe de sel.", grad("--orange","--choco"), SVG.choc("#ff7a18","#7b3f00"), "Ultra"),
+    p("Cake Citron Pavot", "Cookies & Cakes", 16.00, "cake", "Citron frais, pavot croquant.", grad("--lemon","--aqua"), SVG.cake("#ffd43b","#20c997"), "Light"),
+    p("Brownie Fondant", "Cookies & Cakes", 4.20, "part", "Chocolat noir, cœur fondant.", grad("--choco","--purple"), SVG.choc("#7b3f00","#7c3aed"), "Intense"),
+
+    // Chocolats
+    p("Tablette Praliné Amandes", "Chocolats", 6.90, "tablette", "Praliné maison, amandes croquantes.", grad("--choco","--lemon"), SVG.choc("#7b3f00","#ffd43b"), "Maison"),
+    p("Truffes Cacao", "Chocolats", 9.50, "boîte", "Truffes fondantes, cacao riche.", grad("--choco","--pink"), SVG.choc("#7b3f00","#ff3ea5"), "Cadeau"),
+    p("Rochers Noisette", "Chocolats", 10.50, "boîte", "Noisettes torréfiées, chocolat lait/noir.", grad("--orange","--choco"), SVG.choc("#ff7a18","#7b3f00"), "Croquant"),
+
+    // Glaces
+    p("Glace Vanille Bourbon", "Glaces", 4.50, "pot", "Vanille intense, texture velours.", grad("--lemon","--pink"), SVG.cake("#ffd43b","#ff3ea5"), "Frais"),
+    p("Sorbet Mangue Passion", "Glaces", 4.80, "pot", "Exotique, ultra fruité.", grad("--orange","--lemon"), SVG.cake("#ff7a18","#ffd43b"), "Fruité"),
+    p("Glace Chocolat Noir", "Glaces", 4.90, "pot", "Chocolat noir puissant.", grad("--choco","--purple"), SVG.cake("#7b3f00","#7c3aed"), "Intense"),
+
+    // Boissons
+    p("Café Espresso", "Boissons", 1.80, "tasse", "Petit mais costaud.", grad("--choco","--lemon"), SVG.eclair("#7b3f00","#ffd43b"), "Chaude"),
+    p("Chocolat Chaud Maison", "Boissons", 3.90, "tasse", "Onctueux, chocolat riche.", grad("--choco","--pink"), SVG.eclair("#7b3f00","#ff3ea5"), "Gourmand"),
+    p("Thé Menthe", "Boissons", 2.50, "tasse", "Frais et parfumé.", grad("--aqua","--lemon"), SVG.eclair("#20c997","#ffd43b"), "Frais"),
+  ];
+
+  function p(name, cat, price, unit, desc, grad, svg, ribbon){
+    return { id: slug(name+"-"+cat), name, cat, price, unit, desc, grad, svg, ribbon };
+  }
+  function slug(s){ return s.toLowerCase().replaceAll("é","e").replaceAll("è","e").replaceAll("ê","e").replaceAll("à","a").replaceAll("ç","c").replace(/[^a-z0-9]+/g,"-").replace(/(^-|-$)/g,"");}
+  function grad(a,b){ return `linear-gradient(135deg, var(${a}), var(${b}))`; }
+
+  // UI state
+  let cat = "Tout";
+  let q = "";
+  const cart = {}; // id -> qty
+
+  // Chips
+  const chips = document.getElementById("chips");
+  CATS.forEach(c=>{
+    const el = document.createElement("div");
+    el.className = "chip" + (c==="Tout" ? " on" : "");
+    el.textContent = c;
+    el.onclick = ()=>{ cat=c; document.querySelectorAll(".chip").forEach(x=>x.classList.toggle("on", x.textContent===c)); render(); };
+    chips.appendChild(el);
+  });
+
+  // Search
+  document.getElementById("q").addEventListener("input", (e)=>{ q = e.target.value.trim().toLowerCase(); render(); });
+
+  // Cart open/close
+  const drawerOverlay = document.getElementById("drawerOverlay");
+  document.getElementById("btnOpenCart").onclick = ()=>{ openCart(); };
+  document.getElementById("btnClose").onclick = ()=>{ drawerOverlay.style.display="none"; };
+  drawerOverlay.addEventListener("click", (e)=>{ if(e.target === drawerOverlay) drawerOverlay.style.display="none"; });
+
+  // Quick order buttons
+  document.getElementById("btnQuickOrder").onclick = ()=> checkout();
+  document.getElementById("btnCheckout").onclick = ()=> checkout();
+  document.getElementById("btnCopy").onclick = ()=> {
+    const txt = recapText();
+    navigator.clipboard.writeText(txt).then(()=>alert("✅ Récap copié ! Tu peux le coller dans WhatsApp / Email."));
+  };
+
+  function add(id){
+    cart[id] = (cart[id] || 0) + 1;
+    updateCartCount();
+  }
+  function remove(id){
+    cart[id] = Math.max(0, (cart[id] || 0) - 1);
+    if(cart[id] === 0) delete cart[id];
+    updateCartCount();
+    openCart(true);
+  }
+  function updateCartCount(){
+    const n = Object.values(cart).reduce((a,b)=>a+b,0);
+    document.getElementById("cartCount").textContent = n;
+  }
+
+  function money(x){
+    return x.toFixed(2).replace(".", ",") + " " + SHOP.currency;
+  }
+
+  function filtered(){
+    return PRODUCTS.filter(p=>{
+      const okCat = (cat==="Tout" ? true : p.cat === cat);
+      const hay = (p.name + " " + p.desc + " " + p.cat).toLowerCase();
+      const okQ = (q==="" ? true : hay.includes(q));
+      return okCat && okQ;
+    });
+  }
+
+  function render(){
+    const grid = document.getElementById("grid");
+    grid.innerHTML = "";
+    const items = filtered();
+
+    items.forEach(p=>{
+      const el = document.createElement("div");
+      el.className = "product";
+      el.innerHTML = `
+        <div class="img" style="--grad:${p.grad}">
+          ${p.ribbon ? `<div class="ribbon">${p.ribbon}</div>` : ``}
+          ${p.svg}
+        </div>
+        <div class="content">
+          <div class="name">${p.name}</div>
+          <div class="desc">${p.desc}</div>
+          <div class="metaRow">
+            <span class="tag">🍰 ${p.cat}</span>
+            <span class="tag">✨ Fait maison</span>
+          </div>
+          <div class="priceRow">
+            <div>
+              <div class="price">${money(p.price)}</div>
+              <div class="unit">par ${p.unit}</div>
+            </div>
+            <div class="tag">⏱️ dispo</div>
+          </div>
+          <div class="ctaRow">
+            <button class="smallBtn" data-a="${p.id}">🧡 Ajouter</button>
+            <button class="smallBtn primary" data-b="${p.id}">🧺 Panier</button>
+          </div>
+        </div>
+      `;
+      grid.appendChild(el);
+
+      el.querySelector(`[data-a="${p.id}"]`).onclick = ()=>{ add(p.id); };
+      el.querySelector(`[data-b="${p.id}"]`).onclick = ()=>{ add(p.id); openCart(); };
+    });
+
+    updateCartCount();
+  }
+
+  function openCart(keepOpen){
+    const body = document.getElementById("drawerBody");
+    const lines = Object.entries(cart).map(([id,qty])=>{
+      const prod = PRODUCTS.find(p=>p.id===id);
+      const subtotal = prod.price * qty;
+      return { prod, qty, subtotal };
+    });
+
+    const total = lines.reduce((a,x)=>a+x.subtotal,0);
+
+    if(lines.length === 0){
+      body.innerHTML = `<div class="muted">Ton panier est vide… mais pas pour longtemps 😄</div>`;
+    } else {
+      body.innerHTML = lines.map(({prod,qty,subtotal})=>`
+        <div class="row">
+          <div class="left">
+            <div style="font-weight:1000">${prod.name}</div>
+            <div class="muted">${prod.cat} • ${money(prod.price)} / ${prod.unit}</div>
+            <div class="qty">
+              <button onclick="window.__rm('${prod.id}')">−</button>
+              <b>${qty}</b>
+              <button onclick="window.__add('${prod.id}')">+</button>
+            </div>
+          </div>
+          <div class="right">
+            <div style="font-weight:1000">${money(subtotal)}</div>
+            <div class="muted">Sous-total</div>
+          </div>
+        </div>
+      `).join("") + `
+        <div class="totals">
+          <div>
+            <div class="muted">Total estimé</div>
+            <div class="big">${money(total)}</div>
+          </div>
+          <div class="muted">Hors frais livraison (si applicable)</div>
+        </div>
+      `;
+    }
+
+    window.__add = (id)=>{ add(id); openCart(true); };
+    window.__rm = (id)=>{ remove(id); };
+
+    drawerOverlay.style.display = "block";
+    if(keepOpen) drawerOverlay.style.display = "block";
+  }
+
+  function recapText(){
+    const lines = Object.entries(cart).map(([id,qty])=>{
+      const prod = PRODUCTS.find(p=>p.id===id);
+      const subtotal = prod.price * qty;
+      return `- ${prod.name} x${qty}  (${money(subtotal)})`;
+    });
+    const total = Object.entries(cart).reduce((a,[id,qty])=>{
+      const prod = PRODUCTS.find(p=>p.id===id);
+      return a + prod.price*qty;
+    },0);
+
+    const header = `${SHOP.name} – Commande\n`;
+    const body = lines.length ? lines.join("\n") : "(Panier vide)";
+    const footer = `\n\nTotal estimé: ${money(total)}\nNom + Adresse + Heure souhaitée : ___`;
+    return header + body + footer;
+  }
+
+  function checkout(){
+    const txt = recapText();
+    if(Object.keys(cart).length === 0){
+      alert("Ton panier est vide 😄 Ajoute au moins un délice !");
+      return;
+    }
+
+    // 1) copie auto
+    navigator.clipboard.writeText(txt).catch(()=>{});
+
+    // 2) ouvre WhatsApp si numéro défini, sinon email
+    if(SHOP.whatsappNumber && SHOP.whatsappNumber !== "+33XXXXXXXXX"){
+      const phone = SHOP.whatsappNumber.replaceAll(" ","").replaceAll("+","");
+      const url = `https://wa.me/${phone}?text=${encodeURIComponent(txt)}`;
+      window.open(url, "_blank");
+      return;
+    }
+
+    // fallback email
+    const mail = `mailto:${encodeURIComponent(SHOP.email)}?subject=${encodeURIComponent("Commande pâtisserie")}&body=${encodeURIComponent(txt)}`;
+    window.location.href = mail;
+  }
+
+  render();
+</script>
+</body>
+</html>
